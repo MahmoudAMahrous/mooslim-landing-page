@@ -239,8 +239,9 @@
   function shouldUseNetlifyForms(list) {
     if (getEndpoint(list)) return false;
     if (cfg.USE_NETLIFY_FORMS === false) return false;
-    /* Localhost keeps the simulated success path */
+    /* Localhost / file://: simulate so we don't POST to a static server */
     if (isDevHost()) return false;
+    /* Any real host (Netlify production/preview, custom domain) uses Forms */
     return true;
   }
 
