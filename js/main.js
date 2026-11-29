@@ -231,6 +231,35 @@
     return list === "user" ? cfg.FORM_ENDPOINT_USER || "" : cfg.FORM_ENDPOINT_PROVIDER || "";
   }
 
+  function isNetlifyHost() {
+    var h = window.location.hostname;
+    return h === "mooslim.netlify.app" || /\.netlify\.app$/.test(h) || h.endsWith(".netlify.com");
+  }
+
+  function shouldUseNetlifyForms(list) {
+    if (getEndpoint(list)) return false;
+    if (cfg.USE_NETLIFY_FORMS === false) return false;
+    /* Localhost keeps the simulated success path */
+    if (isDevHost()) return false;
+    return true;
+  }
+
+  function buildNetlifyBody(list, form) {
+    var data = new FormData(form);
+    var formName = form.getAttribute("name") || (list === "user" ? "waitlist-user" : "waitlist-provider");
+    var utm = getUtm();
+
+    data.set("form-name", formName);
+    data.set("list", list);
+    data.set("utm_source", utm.utm_source);
+    data.set("utm_medium", utm.utm_medium);
+    data.set("utm_campaign", utm.utm_campaign);
+    data.set("privacyConsent", form.privacyConsent.checked ? "yes" : "no");
+    data.set("emailUpdates", form.emailUpdates.checked ? "yes" : "no");
+
+    return new URLSearchParams(data).toString();
+  }
+
   async function submitForm(list, form, submitBtn, statusEl) {
     var honeypot = form.company && form.company.value;
     if (honeypot) {
@@ -259,17 +288,10 @@
 
     var payload = buildPayload(list, form);
     var endpoint = getEndpoint(list);
+    var useNetlify = shouldUseNetlifyForms(list);
 
     try {
-      if (!endpoint) {
-        console.warn(
-          "[mOOslim] Endpoint form vuoto per list=\"" +
-            list +
-            "\". Imposta FORM_ENDPOINT_" +
-            (list === "user" ? "USER" : "PROVIDER") +
-            " in js/config.js."
-        );
-
+      if (!endpoint && !useNetlify) {
         if (cfg.DEV_MODE !== false && isDevHost()) {
           await new Promise(function (r) {
             setTimeout(r, 600);
@@ -291,14 +313,24 @@
         return;
       }
 
-      var res = await fetch(endpoint, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify(payload),
-      });
+      var res;
+      if (useNetlify) {
+        /* Netlify Forms expects urlencoded body + form-name */
+        res = await fetch("/", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: buildNetlifyBody(list, form),
+        });
+      } else {
+        res = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify(payload),
+        });
+      }
 
       if (!res.ok) {
         throw new Error("HTTP " + res.status);

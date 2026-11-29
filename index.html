@@ -474,7 +474,18 @@
               <p class="form-panel__desc">
                 Lascia i tuoi contatti: ti avviseremo quando mOOslim sarà disponibile.
               </p>
-              <form id="waitlist-user" novalidate data-list="user">
+              <form
+                id="waitlist-user"
+                name="waitlist-user"
+                method="POST"
+                action="/"
+                netlify
+                netlify-honeypot="company"
+                data-netlify="true"
+                novalidate
+                data-list="user"
+              >
+                <input type="hidden" name="form-name" value="waitlist-user" />
                 <div class="hp" aria-hidden="true">
                   <label for="user-company">Azienda</label>
                   <input type="text" id="user-company" name="company" tabindex="-1" autocomplete="off" />
@@ -562,7 +573,18 @@
               <p class="form-panel__desc">
                 Entra nella lista dei professionisti fondatori e ricevi priorità al lancio.
               </p>
-              <form id="waitlist-provider" novalidate data-list="provider">
+              <form
+                id="waitlist-provider"
+                name="waitlist-provider"
+                method="POST"
+                action="/"
+                netlify
+                netlify-honeypot="company"
+                data-netlify="true"
+                novalidate
+                data-list="provider"
+              >
+                <input type="hidden" name="form-name" value="waitlist-provider" />
                 <div class="hp" aria-hidden="true">
                   <label for="provider-company">Azienda</label>
                   <input
