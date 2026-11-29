@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>mOOslim | L’app per la comunità musulmana in Italia</title>
+    <meta
+      name="description"
+      content="mOOslim ti aiuta a trovare e prenotare professionisti e servizi della comunità musulmana, in tutta Italia e online. Lancio in arrivo: iscriviti alla lista d’attesa."
+    />
+    <link rel="canonical" href="https://mooslim.app/" />
+    <meta name="theme-color" content="#0F6E56" />
+    <meta name="robots" content="index, follow" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:site_name" content="mOOslim" />
+    <meta property="og:url" content="https://mooslim.app/" />
+    <meta property="og:title" content="mOOslim | L’app per la comunità musulmana in Italia" />
+    <meta
+      property="og:description"
+      content="Trova e prenota professionisti e servizi della comunità musulmana, in tutta Italia e online. Lancio in arrivo."
+    />
+    <meta property="og:image" content="https://mooslim.app/assets/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="mOOslim | L’app per la comunità musulmana in Italia" />
+    <meta
+      name="twitter:description"
+      content="Trova e prenota professionisti e servizi della comunità musulmana, in tutta Italia e online. Lancio in arrivo."
+    />
+    <meta name="twitter:image" content="https://mooslim.app/assets/og-image.jpg" />
+
+    <link rel="icon" href="assets/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="css/style.css" />
+
+    <!--
+      Analytics privacy-friendly (es. Plausible, Fathom, GoatCounter):
+      aggiungere qui lo script solo dopo valutazione privacy / cookie policy.
+      Nessun tracker è attivo in questa versione.
+    -->
+  </head>
+  <body class="intro-active">
+    <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+
+    <div
+      class="chat-intro"
+      id="chat-intro"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="chat-intro-label"
+    >
+      <p class="chat-intro__label" id="chat-intro-label">Ogni giorno, nei gruppi…</p>
+      <div class="phone" id="intro-phone" aria-hidden="true">
+        <div class="phone__frame">
+          <div class="phone__screen">
+            <div class="phone__island"></div>
+            <div class="phone__status">
+              <span>9:41</span>
+              <span class="phone__status-icons" aria-hidden="true"></span>
+            </div>
+            <div class="phone__chat-head">
+              <span class="phone__chat-avatar" aria-hidden="true"></span>
+              <div class="phone__chat-meta">
+                <strong>Ummah Italia</strong>
+                <span>243 membri</span>
+              </div>
+            </div>
+            <div class="phone__chat" id="phone-chat">
+              <div class="phone-chat__track" id="phone-chat-track"></div>
+            </div>
+            <div class="phone__home-bar" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="chat-intro__skip" id="chat-intro-skip">
+        Salta
+      </button>
+    </div>
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="#inizio" aria-label="mOOslim — inizio pagina">
+          <img
+            class="brand__mark"
+            src="assets/logo.jpeg"
+            width="40"
+            height="40"
+            alt=""
+            decoding="async"
+          />
+          <img
+            class="brand__wordmark"
+            src="assets/logo-wordmark.png"
+            width="140"
+            height="31"
+            alt="mOOslim"
+            decoding="async"
+          />
+          <span class="brand__name">m<span class="oo">OO</span>slim</span>
+        </a>
+
+        <nav class="nav" id="site-nav" aria-label="Principale">
+          <a href="#categorie">Cosa trovi</a>
+          <a href="#come-funziona">Come funziona</a>
+          <a href="#perche">Perché</a>
+          <a href="#liste">Liste d’attesa</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+
+        <div class="header-actions">
+          <a class="btn btn--primary btn--sm header-cta" href="#liste">Iscriviti</a>
+          <button
+            type="button"
+            class="nav-toggle"
+            id="nav-toggle"
+            aria-controls="site-nav"
+            aria-expanded="false"
+            aria-label="Apri il menu"
+          >
+            <span class="nav-toggle__bar" aria-hidden="true"></span>
+            <span class="nav-toggle__bar" aria-hidden="true"></span>
+            <span class="nav-toggle__bar" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="contenuto">
+      <!-- Hero -->
+      <section class="hero section" id="inizio" aria-labelledby="hero-title">
+        <div class="container hero__grid">
+          <div class="hero__copy">
+            <p class="hero__eyebrow">L’app che costruisce la Ummah italiana</p>
+            <h1 id="hero-title">Professionisti di cui ti fidi, a portata di click.</h1>
+            <p class="hero__lead">
+              mOOslim ti aiuta a trovare e prenotare professionisti e servizi della comunità
+              musulmana, in tutta Italia e online. Lancio in arrivo.
+            </p>
+            <div class="cta-block">
+              <div class="cta-row">
+                <a class="btn btn--primary" href="#form-cerco">Cerco un professionista</a>
+                <a class="btn btn--secondary" href="#form-offro">Sono un professionista</a>
+              </div>
+              <div class="cta-hints" aria-hidden="false">
+                <span>Gratuita per chi cerca</span>
+                <span>Profilo fondatore gratuito</span>
+              </div>
+            </div>
+            <ul class="chip-row" role="list">
+              <li class="chip">In tutta Italia</li>
+              <li class="chip">Anche online</li>
+              <li class="chip">Iscrizione all’albo verificata dove possibile</li>
+            </ul>
+          </div>
+
+          <div class="hero__visual" aria-hidden="true">
+            <svg
+              class="logo-mark"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 280 200"
+              fill="none"
+              focusable="false"
+            >
+              <g class="logo-mark__teal">
+                <circle class="logo-head" cx="92" cy="36" r="16" fill="#0F6E56" />
+                <circle
+                  class="logo-ring"
+                  cx="92"
+                  cy="112"
+                  r="48"
+                  stroke="#0F6E56"
+                  stroke-width="26"
+                  stroke-linecap="round"
+                  stroke-dasharray="260 41"
+                  stroke-dashoffset="-28"
+                  transform="rotate(-8 92 112)"
+                />
+                <circle
+                  class="logo-flow"
+                  cx="92"
+                  cy="112"
+                  r="48"
+                  stroke="#E1F5EE"
+                  stroke-width="8"
+                  stroke-linecap="round"
+                  stroke-dasharray="36 265"
+                  transform="rotate(-8 92 112)"
+                />
+              </g>
+              <g class="logo-mark__navy">
+                <circle class="logo-head" cx="188" cy="36" r="16" fill="#042C53" />
+                <circle
+                  class="logo-ring"
+                  cx="188"
+                  cy="112"
+                  r="48"
+                  stroke="#042C53"
+                  stroke-width="26"
+                  stroke-linecap="round"
+                  stroke-dasharray="260 41"
+                  stroke-dashoffset="125"
+                  transform="rotate(8 188 112)"
+                />
+                <circle
+                  class="logo-flow"
+                  cx="188"
+                  cy="112"
+                  r="48"
+                  stroke="#8DBBA6"
+                  stroke-width="8"
+                  stroke-linecap="round"
+                  stroke-dasharray="36 265"
+                  transform="rotate(8 188 112)"
+                />
+              </g>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cosa puoi trovare -->
+      <section class="section section--mint" id="categorie" aria-labelledby="categorie-title">
+        <div class="container">
+          <p class="section__eyebrow">Categorie</p>
+          <h2 class="section__title" id="categorie-title">Cosa puoi trovare</h2>
+          <p class="section__lead">
+            Finalmente non dovrai più scendere a compromessi con i tuoi valori islamici. I
+            professionisti su mOOslim condividono i tuoi valori e il tuo stile di vita.
+          </p>
+          <div class="card-grid card-grid--cats reveal">
+            <article class="info-card">
+              <div class="info-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z" />
+                </svg>
+              </div>
+              <h3>Salute e benessere</h3>
+              <p>Psicologi, nutrizionisti e altri professionisti del benessere</p>
+            </article>
+            <article class="info-card">
+              <div class="info-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M4 19V5h10l6 6v8H4z" />
+                  <path d="M14 5v6h6" />
+                </svg>
+              </div>
+              <h3>Legale e fiscale</h3>
+              <p>Avvocati, commercialisti, consulenti del lavoro</p>
+            </article>
+            <article class="info-card">
+              <div class="info-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M4 19h16" />
+                  <path d="M7 19V9l5-3 5 3v10" />
+                  <path d="M10 12h4" />
+                </svg>
+              </div>
+              <h3>Studio e lingue</h3>
+              <p>Tutor, ripetizioni, traduttori e mediatori</p>
+            </article>
+            <article class="info-card">
+              <div class="info-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M6 4h9a3 3 0 0 1 3 3v13l-4.5-2.5L9 20V7a3 3 0 0 0-3-3z" />
+                  <path d="M9 8h6M9 12h4" />
+                </svg>
+              </div>
+              <h3>Studi islamici</h3>
+              <p>Insegnanti di Corano, arabo e scienze islamiche</p>
+            </article>
+            <article class="info-card">
+              <div class="info-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="12" cy="8" r="3.2" />
+                  <path d="M5 19a7 7 0 0 1 14 0" />
+                  <path d="M17.5 6.5l1.5-1.5M6.5 6.5L5 5" />
+                </svg>
+              </div>
+              <h3>Famiglia ed eventi</h3>
+              <p>Fotografi, wedding planner e servizi per le occasioni importanti</p>
+            </article>
+            <article class="info-card">
+              <div class="info-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="12" cy="12" r="8" />
+                  <path d="M12 8v4l3 2" />
+                </svg>
+              </div>
+              <h3>E molto altro in arrivo</h3>
+              <p>Nuove categorie e professionisti si aggiungeranno nel tempo</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Come funziona -->
+      <section class="section section--white" id="come-funziona" aria-labelledby="come-title">
+        <div class="container">
+          <p class="section__eyebrow">Come funziona</p>
+          <h2 class="section__title" id="come-title">Cerca, scegli, prenota e raccomanda</h2>
+          <p class="section__lead">
+            Un percorso semplice per metterti in contatto con professionisti della comunità.
+          </p>
+          <ol class="steps steps--4 reveal">
+            <li class="step">
+              <span class="step__num" aria-hidden="true">1</span>
+              <div>
+                <h3>Cerca</h3>
+                <p>
+                  Trova il professionista giusto per le tue esigenze, in tutta Italia o online.
+                </p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step__num" aria-hidden="true">2</span>
+              <div>
+                <h3>Scegli</h3>
+                <p>
+                  Consulta i profili, confronta disponibilità e modalità di servizio, e leggi le
+                  recensioni della community.
+                </p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step__num" aria-hidden="true">3</span>
+              <div>
+                <h3>Prenota</h3>
+                <p>Richiedi un appuntamento e ricevi aggiornamenti sul tuo percorso.</p>
+              </div>
+            </li>
+            <li class="step">
+              <span class="step__num" aria-hidden="true">4</span>
+              <div>
+                <h3>Raccomanda</h3>
+                <p>
+                  Hai trovato un professionista di cui ti fidi? Consiglialo alla community: aiuta
+                  altri a scegliere con più serenità.
+                </p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Perché -->
+      <section class="section" id="perche" aria-labelledby="perche-title">
+        <div class="container">
+          <p class="section__eyebrow">Perché mOOslim</p>
+          <h2 class="visually-hidden" id="perche-title">Perché mOOslim</h2>
+          <div class="why-grid why-grid--4 reveal">
+            <article class="why-item why-item--wide">
+              <h3>Uniti dal deen</h3>
+              <p>
+                mOOslim non guadagna da pubblicità che potrebbero coinvolgere ciò che è haram. Abbiamo
+                costruito un’app pensata per i musulmani: uno spazio caldo e sicuro dove cercare e
+                offrire servizi senza dover mettere da parte la propria fede. Perché teniamo
+                all’ummah — e perché nessuno dovrebbe sentirsi solo quando cerca qualcuno di cui
+                fidarsi.
+              </p>
+            </article>
+            <article class="why-item">
+              <h3>Fiducia</h3>
+              <p>
+                Dove possibile, verifichiamo l’iscrizione all’albo nei registri pubblici e indichiamo
+                la data del controllo.
+              </p>
+            </article>
+            <article class="why-item">
+              <h3>Vicinanza</h3>
+              <p>Professionisti vicino a te e servizi online, in tutta Italia.</p>
+            </article>
+            <article class="why-item">
+              <h3>Comodità</h3>
+              <p>Richiedi e prenota in pochi tap.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Provider -->
+      <section class="section section--navy" id="provider" aria-labelledby="provider-title">
+        <div class="container">
+          <p class="section__eyebrow">Per i professionisti</p>
+          <h2 class="section__title" id="provider-title">
+            Entra tra i primi professionisti fondatori
+          </h2>
+          <div class="card-grid card-grid--provider reveal">
+            <article class="info-card info-card--on-navy">
+              <div class="info-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="12" cy="8" r="3.5" />
+                  <path d="M5 20a7 7 0 0 1 14 0" />
+                </svg>
+              </div>
+              <h3>Profilo gratuito</h3>
+              <p>Attiva il profilo fondatore senza costi iniziali.</p>
+            </article>
+            <article class="info-card info-card--on-navy">
+              <div class="info-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="4" y="5" width="16" height="14" rx="2" />
+                  <path d="M8 9h8M8 13h5" />
+                </svg>
+              </div>
+              <h3>Mostra i tuoi servizi</h3>
+              <p>Presenta cosa offri in modo chiaro, così chi cerca ti trova subito.</p>
+            </article>
+            <article class="info-card info-card--on-navy">
+              <div class="info-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="3.5" y="5" width="17" height="15" rx="2" />
+                  <path d="M8 3v4M16 3v4M3.5 10h17" />
+                </svg>
+              </div>
+              <h3>Accetta le prenotazioni</h3>
+              <p>Ricevi le richieste e conferma gli appuntamenti dalla community.</p>
+            </article>
+            <article class="info-card info-card--on-navy">
+              <div class="info-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="12" cy="12" r="3" />
+                  <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4l1.4-1.4M17 7l1.4-1.4" />
+                </svg>
+              </div>
+              <h3>Amplia la tua portata</h3>
+              <p>Raggiungi persone in tutta Italia, in presenza e online.</p>
+            </article>
+            <article class="info-card info-card--on-navy">
+              <div class="info-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 3l2.2 6.6H21l-5.4 4 2.1 6.4L12 16.8 6.3 20l2.1-6.4L3 9.6h6.8L12 3z" />
+                </svg>
+              </div>
+              <h3>Visibilità prioritaria</h3>
+              <p>Compari tra i primi profili mostrati al lancio.</p>
+            </article>
+            <article class="info-card info-card--on-navy">
+              <div class="info-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M7 17l-3 3V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7z" />
+                  <path d="M17 9h1a2 2 0 0 1 2 2v9l-3-3h-6a2 2 0 0 1-2-2v-1" />
+                </svg>
+              </div>
+              <h3>Recensioni a due vie</h3>
+              <p>
+                Puoi recensire il cliente e leggere le sue recensioni: fiducia che va in entrambe le
+                direzioni.
+              </p>
+            </article>
+          </div>
+          <div class="section-cta">
+            <a class="btn btn--primary" href="#form-offro">Iscriviti come professionista</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Form -->
+      <section class="section section--white" id="liste" aria-labelledby="liste-title">
+        <div class="container">
+          <p class="section__eyebrow">Liste d’attesa</p>
+          <h2 class="section__title" id="liste-title">Iscriviti ora</h2>
+          <p class="section__lead">
+            Due liste separate: una per chi cerca un professionista, una per chi offre servizi.
+          </p>
+
+          <div class="forms">
+            <div class="form-panel" id="form-cerco">
+              <h3 class="form-panel__title">Cerco un professionista</h3>
+              <p class="form-panel__desc">
+                Lascia i tuoi contatti: ti avviseremo quando mOOslim sarà disponibile.
+              </p>
+              <form id="waitlist-user" novalidate data-list="user">
+                <div class="hp" aria-hidden="true">
+                  <label for="user-company">Azienda</label>
+                  <input type="text" id="user-company" name="company" tabindex="-1" autocomplete="off" />
+                </div>
+
+                <div class="form-group">
+                  <label for="user-email">Email *</label>
+                  <input
+                    type="email"
+                    id="user-email"
+                    name="email"
+                    autocomplete="email"
+                    required
+                    aria-describedby="user-email-error"
+                  />
+                  <p class="field-error" id="user-email-error" role="alert"></p>
+                </div>
+
+                <div class="form-group">
+                  <label for="user-city">Città *</label>
+                  <input
+                    type="text"
+                    id="user-city"
+                    name="city"
+                    autocomplete="address-level2"
+                    required
+                    aria-describedby="user-city-error"
+                  />
+                  <p class="field-error" id="user-city-error" role="alert"></p>
+                </div>
+
+                <div class="form-group">
+                  <label for="user-profession-type">Tipo di professionista *</label>
+                  <input
+                    type="text"
+                    id="user-profession-type"
+                    name="professionType"
+                    required
+                    autocomplete="off"
+                    placeholder="Es. psicologo, avvocato, insegnante di Corano…"
+                    aria-describedby="user-profession-type-error"
+                  />
+                  <p class="field-error" id="user-profession-type-error" role="alert"></p>
+                </div>
+
+                <div class="checkbox-group">
+                  <input
+                    type="checkbox"
+                    id="user-privacy"
+                    name="privacyConsent"
+                    required
+                    aria-describedby="user-privacy-error"
+                  />
+                  <label for="user-privacy">
+                    Ho letto e accetto l’
+                    <a href="privacy.html" target="_blank" rel="noopener">informativa privacy</a> *
+                  </label>
+                </div>
+                <p class="field-error" id="user-privacy-error" role="alert"></p>
+
+                <div class="checkbox-group">
+                  <input
+                    type="checkbox"
+                    id="user-updates"
+                    name="emailUpdates"
+                    value="yes"
+                    required
+                    aria-describedby="user-updates-error"
+                  />
+                  <label for="user-updates">
+                    Voglio essere avvisato del lancio di mOOslim via email *
+                  </label>
+                </div>
+                <p class="field-error" id="user-updates-error" role="alert"></p>
+
+                <button type="submit" class="btn btn--primary btn--block" id="user-submit">
+                  Iscrivimi alla lista
+                </button>
+                <div class="form-status" id="user-status" role="status" aria-live="polite"></div>
+              </form>
+            </div>
+
+            <div class="form-panel" id="form-offro">
+              <h3 class="form-panel__title">Offro i miei servizi</h3>
+              <p class="form-panel__desc">
+                Entra nella lista dei professionisti fondatori e ricevi priorità al lancio.
+              </p>
+              <form id="waitlist-provider" novalidate data-list="provider">
+                <div class="hp" aria-hidden="true">
+                  <label for="provider-company">Azienda</label>
+                  <input
+                    type="text"
+                    id="provider-company"
+                    name="company"
+                    tabindex="-1"
+                    autocomplete="off"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="provider-name">Nome *</label>
+                  <input
+                    type="text"
+                    id="provider-name"
+                    name="name"
+                    autocomplete="name"
+                    required
+                    aria-describedby="provider-name-error"
+                  />
+                  <p class="field-error" id="provider-name-error" role="alert"></p>
+                </div>
+
+                <div class="form-group">
+                  <label for="provider-email">Email *</label>
+                  <input
+                    type="email"
+                    id="provider-email"
+                    name="email"
+                    autocomplete="email"
+                    required
+                    aria-describedby="provider-email-error"
+                  />
+                  <p class="field-error" id="provider-email-error" role="alert"></p>
+                </div>
+
+                <div class="form-group">
+                  <label for="provider-profession">Professione *</label>
+                  <input
+                    type="text"
+                    id="provider-profession"
+                    name="profession"
+                    required
+                    aria-describedby="provider-profession-error"
+                  />
+                  <p class="field-error" id="provider-profession-error" role="alert"></p>
+                </div>
+
+                <div class="form-group">
+                  <label for="provider-city">Città *</label>
+                  <input
+                    type="text"
+                    id="provider-city"
+                    name="city"
+                    autocomplete="address-level2"
+                    required
+                    aria-describedby="provider-city-error"
+                  />
+                  <p class="field-error" id="provider-city-error" role="alert"></p>
+                </div>
+
+                <div class="form-group">
+                  <label for="provider-phone">
+                    Telefono <span class="optional">(opzionale)</span>
+                  </label>
+                  <input
+                    type="tel"
+                    id="provider-phone"
+                    name="phone"
+                    autocomplete="tel"
+                    inputmode="tel"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="provider-mode">Modalità *</label>
+                  <select
+                    id="provider-mode"
+                    name="mode"
+                    required
+                    aria-describedby="provider-mode-error"
+                  >
+                    <option value="">Seleziona…</option>
+                    <option value="online">Online</option>
+                    <option value="presenza">In presenza</option>
+                    <option value="entrambe">Entrambe</option>
+                  </select>
+                  <p class="field-error" id="provider-mode-error" role="alert"></p>
+                </div>
+
+                <div class="form-group">
+                  <label for="provider-albo">
+                    Numero d’albo <span class="optional">(opzionale)</span>
+                  </label>
+                  <input type="text" id="provider-albo" name="albo" autocomplete="off" />
+                </div>
+
+                <div class="form-group">
+                  <label for="provider-link">
+                    Link a sito o Instagram <span class="optional">(opzionale)</span>
+                  </label>
+                  <input
+                    type="url"
+                    id="provider-link"
+                    name="link"
+                    placeholder="https://"
+                    autocomplete="url"
+                    aria-describedby="provider-link-error"
+                  />
+                  <p class="field-error" id="provider-link-error" role="alert"></p>
+                </div>
+
+                <div class="checkbox-group">
+                  <input
+                    type="checkbox"
+                    id="provider-privacy"
+                    name="privacyConsent"
+                    required
+                    aria-describedby="provider-privacy-error"
+                  />
+                  <label for="provider-privacy">
+                    Ho letto e accetto l’
+                    <a href="privacy.html" target="_blank" rel="noopener">informativa privacy</a> *
+                  </label>
+                </div>
+                <p class="field-error" id="provider-privacy-error" role="alert"></p>
+
+                <div class="checkbox-group">
+                  <input
+                    type="checkbox"
+                    id="provider-updates"
+                    name="emailUpdates"
+                    value="yes"
+                    required
+                    aria-describedby="provider-updates-error"
+                  />
+                  <label for="provider-updates">
+                    Voglio essere avvisato del lancio di mOOslim via email *
+                  </label>
+                </div>
+                <p class="field-error" id="provider-updates-error" role="alert"></p>
+
+                <button type="submit" class="btn btn--secondary btn--block" id="provider-submit">
+                  Iscrivimi come professionista
+                </button>
+                <div
+                  class="form-status"
+                  id="provider-status"
+                  role="status"
+                  aria-live="polite"
+                ></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section section--mint" id="faq" aria-labelledby="faq-title">
+        <div class="container">
+          <p class="section__eyebrow">Domande frequenti</p>
+          <h2 class="section__title" id="faq-title">FAQ</h2>
+          <div class="faq reveal">
+            <details>
+              <summary>Come verificate i professionisti?</summary>
+              <p>
+                Per le professioni con albo controlliamo l’iscrizione nei registri pubblici e
+                indichiamo la data del controllo. Inoltre controlliamo attivamente i profili, perché
+                restino appropriati e coerenti con i valori islamici della community.
+              </p>
+            </details>
+            <details>
+              <summary>Quanto costa?</summary>
+              <p>
+                Per chi cerca è gratuita. Ai primi professionisti offriamo il profilo fondatore
+                gratuito.
+              </p>
+            </details>
+            <details>
+              <summary>Come trattiamo i miei dati?</summary>
+              <p>
+                Usiamo i tuoi dati solo per la lista d’attesa e per avvisarti del lancio. Puoi
+                chiederne la cancellazione in qualsiasi momento scrivendo a
+                contatto@mooslim.app.
+              </p>
+            </details>
+            <details>
+              <summary>Chi può iscriversi come professionista?</summary>
+              <p>
+                Tutti sono i benvenuti: dal medico al piccolo imprenditore, da chi offre un servizio
+                artigianale a chi ha appena iniziato. Vogliamo che tu faccia parte della nostra
+                community e aiutarti a crescere — perché più siamo, meglio è. Sii parte del
+                cambiamento e contribuisci a rendere forte l’ummah. Per le professioni con albo
+                verifichiamo comunque l’iscrizione.
+              </p>
+            </details>
+            <details>
+              <summary>Quando esce l’app?</summary>
+              <p>
+                Stiamo lavorando al lancio e stiamo raccogliendo più professionisti possibile, così
+                che l’app sia utile fin dal primo giorno. Iscriviti alla lista d’attesa per essere
+                tra i primi ad accedere — e condividila: ogni condivisione ci aiuta a far diventare
+                realtà questo sogno.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <div>
+          <div class="site-footer__brand">
+            <img src="assets/logo.jpeg" width="36" height="36" alt="" decoding="async" />
+            <strong>mOOslim</strong>
+          </div>
+          <p>Professionisti di cui ti fidi, vicino a te. In tutta Italia.</p>
+        </div>
+        <ul class="footer-links">
+          <li>
+            <a
+              href="https://www.instagram.com/mooslim.app/"
+              rel="noopener noreferrer"
+              target="_blank"
+              >Instagram (@mooslim.app)</a
+            >
+          </li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li>
+            <a id="contact-email" href="mailto:contatto@mooslim.app">contatto@mooslim.app</a>
+          </li>
+        </ul>
+      </div>
+    </footer>
+
+    <script src="js/config.js" defer></script>
+    <script src="js/main.js" defer></script>
+  </body>
+</html>

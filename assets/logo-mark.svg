@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 200" fill="none" aria-hidden="true">
+  <g class="logo-mark__teal">
+    <circle cx="92" cy="36" r="16" fill="#0F6E56"/>
+    <circle cx="92" cy="112" r="48" stroke="#0F6E56" stroke-width="26" stroke-linecap="round" stroke-dasharray="260 41" stroke-dashoffset="-28" transform="rotate(-8 92 112)"/>
+  </g>
+  <g class="logo-mark__navy">
+    <circle cx="188" cy="36" r="16" fill="#042C53"/>
+    <circle cx="188" cy="112" r="48" stroke="#042C53" stroke-width="26" stroke-linecap="round" stroke-dasharray="260 41" stroke-dashoffset="125" transform="rotate(8 188 112)"/>
+  </g>
+</svg>
