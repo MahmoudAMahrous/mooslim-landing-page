@@ -1,0 +1,15 @@
+{
+  "name": "mooslim-landing-page",
+  "private": true,
+  "type": "module",
+  "description": "Landing waitlist mOOslim — tool di sviluppo (QR, OG)",
+  "scripts": {
+    "make-qr": "node tools/make-qr.mjs",
+    "make-og": "node tools/og/render.mjs",
+    "set-domain": "node tools/set-domain.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0",
+    "qrcode": "^1.5.4"
+  }
+}

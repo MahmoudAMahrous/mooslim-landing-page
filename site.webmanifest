@@ -1,0 +1,28 @@
+{
+  "name": "mOOslim",
+  "short_name": "mOOslim",
+  "description": "Trova e prenota professionisti e servizi della comunità musulmana, in tutta Italia e online.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F1EFE8",
+  "theme_color": "#0F6E56",
+  "lang": "it",
+  "icons": [
+    {
+      "src": "assets/favicon-32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

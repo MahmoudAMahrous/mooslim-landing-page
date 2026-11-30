@@ -12,13 +12,47 @@
     });
   }
 
-  /* ---- UTM from URL ---- */
-  function getUtm() {
+  /* ---- Attribution (UTM + referrer + path; memoria JS, no storage) ---- */
+  var UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content"];
+  var UTM_SAFE = /^[a-z0-9_-]+$/;
+
+  function sanitizeUtmValue(raw) {
+    if (raw == null || raw === "") return "";
+    var v = String(raw).trim().toLowerCase().slice(0, 60);
+    if (!v || !UTM_SAFE.test(v)) return "";
+    return v;
+  }
+
+  function getReferrerDomain() {
+    try {
+      if (!document.referrer) return "direct";
+      var host = new URL(document.referrer).hostname;
+      return host || "direct";
+    } catch (e) {
+      return "direct";
+    }
+  }
+
+  function getAttribution() {
     var params = new URLSearchParams(window.location.search);
+    var out = {};
+    UTM_KEYS.forEach(function (key) {
+      out[key] = sanitizeUtmValue(params.get(key)) || "direct";
+    });
+    out.referrer = getReferrerDomain();
+    out.landing_path = window.location.pathname || "/";
+    return out;
+  }
+
+  /* In memoria per tutta la sessione di pagina (nessun cookie / storage) */
+  var attribution = getAttribution();
+
+  function getUtm() {
     return {
-      utm_source: params.get("utm_source") || "",
-      utm_medium: params.get("utm_medium") || "",
-      utm_campaign: params.get("utm_campaign") || "",
+      utm_source: attribution.utm_source,
+      utm_medium: attribution.utm_medium,
+      utm_campaign: attribution.utm_campaign,
+      utm_content: attribution.utm_content,
     };
   }
 
@@ -196,13 +230,17 @@
   }
 
   function buildPayload(list, form) {
-    var utm = getUtm();
+    var createdAt = new Date().toISOString();
     var base = {
       list: list,
-      timestamp: new Date().toISOString(),
-      utm_source: utm.utm_source,
-      utm_medium: utm.utm_medium,
-      utm_campaign: utm.utm_campaign,
+      timestamp: createdAt,
+      created_at: createdAt,
+      utm_source: attribution.utm_source,
+      utm_medium: attribution.utm_medium,
+      utm_campaign: attribution.utm_campaign,
+      utm_content: attribution.utm_content,
+      referrer: attribution.referrer,
+      landing_path: attribution.landing_path,
       emailUpdates: !!form.emailUpdates.checked,
       privacyConsent: true,
     };
@@ -248,17 +286,34 @@
   function buildNetlifyBody(list, form) {
     var data = new FormData(form);
     var formName = form.getAttribute("name") || (list === "user" ? "waitlist-user" : "waitlist-provider");
-    var utm = getUtm();
+    var createdAt = new Date().toISOString();
 
     data.set("form-name", formName);
     data.set("list", list);
-    data.set("utm_source", utm.utm_source);
-    data.set("utm_medium", utm.utm_medium);
-    data.set("utm_campaign", utm.utm_campaign);
+    data.set("created_at", createdAt);
+    data.set("utm_source", attribution.utm_source);
+    data.set("utm_medium", attribution.utm_medium);
+    data.set("utm_campaign", attribution.utm_campaign);
+    data.set("utm_content", attribution.utm_content);
+    data.set("referrer", attribution.referrer);
+    data.set("landing_path", attribution.landing_path);
     data.set("privacyConsent", form.privacyConsent.checked ? "yes" : "no");
     data.set("emailUpdates", form.emailUpdates.checked ? "yes" : "no");
 
     return new URLSearchParams(data).toString();
+  }
+
+  function logDevPayloadSamples() {
+    if (cfg.DEV_MODE === false || !isDevHost()) return;
+    var userForm = document.getElementById("waitlist-user");
+    var providerForm = document.getElementById("waitlist-provider");
+    console.info("[mOOslim] attribution", attribution);
+    if (userForm) {
+      console.info("[mOOslim] payload sample user", buildPayload("user", userForm));
+    }
+    if (providerForm) {
+      console.info("[mOOslim] payload sample provider", buildPayload("provider", providerForm));
+    }
   }
 
   async function submitForm(list, form, submitBtn, statusEl) {
@@ -489,7 +544,7 @@
 
   /* ---- Chat intro (iPhone endless scroll → landing) ---- */
   var INTRO_MESSAGES = [
-    { name: "Sara", side: "left", text: "Qualcuno conosce un’ostetrica musulmana a Torino?" },
+    { name: "Sara", side: "left", text: "Qualcuno conosce un’ostetrica musulmana a Milano?" },
     { name: "Yasmine", side: "right", text: "Hey, ci sono insegnanti di Corano per donne in questo gruppo?" },
     { name: "Omar", side: "left", text: "Un avvocato musulmano a Palermo?" },
     { name: "Layla", side: "right", text: "Qualcuno sa dove comprare hijab e vestiti modest online?" },
@@ -503,7 +558,7 @@
     { name: "Maryam", side: "right", text: "Dove trovare abbigliamento modest per uomo?" },
     { name: "Bilal", side: "left", text: "Ostetrica musulmana a Napoli, per favore?" },
     { name: "Hana", side: "right", text: "Insegnante di Corano per bambini a Firenze?" },
-    { name: "Adam", side: "left", text: "Avvocato per pratiche di cittadinanza a Torino?" },
+    { name: "Adam", side: "left", text: "Avvocato per pratiche di cittadinanza a Napoli?" },
     { name: "Salma", side: "right", text: "Shop online affidabile per hijab premium?" },
   ];
 
@@ -658,5 +713,6 @@
     enhanceFaq();
     initNav();
     initChatIntro();
+    logDevPayloadSamples();
   });
 })();

@@ -1,0 +1,23 @@
+Oggetto: Benvenuto/a tra i professionisti fondatori di mOOslim
+Preheader: Abbiamo ricevuto la tua richiesta.
+
+Ciao [[NOME]],
+
+grazie per aver chiesto di entrare nella lista dei professionisti fondatori di mOOslim. Abbiamo ricevuto la tua richiesta.
+
+Il profilo fondatore è gratuito e con visibilità prioritaria al lancio. Ti contatteremo per i prossimi passi: verifica dell’iscrizione all’albo (se prevista) e creazione del profilo.
+
+Cosa tenere pronto:
+- numero d’albo, se presente
+- link a sito o Instagram
+- una breve descrizione dei tuoi servizi
+
+Seguici su Instagram @mooslim.app:
+https://www.instagram.com/mooslim.app/
+
+Domande o richiesta di cancellazione dei dati: contatto@mooslim.app
+
+—
+Privacy: [[LINK_PRIVACY]]
+Disiscriviti: [[LINK_DISISCRIZIONE]]
+contatto@mooslim.app
