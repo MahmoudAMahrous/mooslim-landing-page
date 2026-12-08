@@ -24,7 +24,7 @@ window.MOOSLIM_CONFIG = {
   FORM_ENDPOINT_USER: "",
   FORM_ENDPOINT_PROVIDER: "",
   USE_NETLIFY_FORMS: true,
-  CONTACT_EMAIL: "contatto@mooslim.app",
+  CONTACT_EMAIL: "contact@mooslim.app",
   SITE_URL: "https://mooslim.app",
   INSTAGRAM_URL: "https://www.instagram.com/mooslim.app/",
   DEV_MODE: true,

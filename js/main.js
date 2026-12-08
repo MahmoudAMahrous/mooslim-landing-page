@@ -3,9 +3,16 @@
 
   var cfg = window.MOOSLIM_CONFIG || {};
 
+  function tt(key) {
+    if (window.MOOSLIM_I18N && typeof window.MOOSLIM_I18N.t === "function") {
+      return window.MOOSLIM_I18N.t(key);
+    }
+    return key;
+  }
+
   /* ---- Contact email from config ---- */
   function applyContactEmail() {
-    var email = cfg.CONTACT_EMAIL || "contatto@mooslim.app";
+    var email = cfg.CONTACT_EMAIL || "contact@mooslim.app";
     document.querySelectorAll("#contact-email").forEach(function (el) {
       el.href = "mailto:" + email;
       el.textContent = email;
@@ -124,36 +131,30 @@
     var privacy = form.privacyConsent.checked;
 
     if (!email) {
-      showError("user-email-error", "Inserisci la tua email.");
+      showError("user-email-error", tt("err.email_required"));
       ok = false;
     } else if (!EMAIL_RE.test(email)) {
-      showError("user-email-error", "Inserisci un’email valida.");
+      showError("user-email-error", tt("err.email_invalid"));
       ok = false;
     }
 
     if (!city) {
-      showError("user-city-error", "Inserisci la tua città.");
+      showError("user-city-error", tt("err.city_required"));
       ok = false;
     }
 
     if (!type) {
-      showError(
-        "user-profession-type-error",
-        "Scrivi che tipo di professionista vorresti trovare."
-      );
+      showError("user-profession-type-error", tt("err.profession_type"));
       ok = false;
     }
 
     if (!privacy) {
-      showError("user-privacy-error", "Devi accettare l’informativa privacy.");
+      showError("user-privacy-error", tt("err.privacy"));
       ok = false;
     }
 
     if (!form.emailUpdates.checked) {
-      showError(
-        "user-updates-error",
-        "Spunta la casella per essere avvisato del lancio."
-      );
+      showError("user-updates-error", tt("err.updates"));
       ok = false;
     }
 
@@ -173,30 +174,30 @@
     var privacy = form.privacyConsent.checked;
 
     if (!name) {
-      showError("provider-name-error", "Inserisci il tuo nome.");
+      showError("provider-name-error", tt("err.name_required"));
       ok = false;
     }
 
     if (!email) {
-      showError("provider-email-error", "Inserisci la tua email.");
+      showError("provider-email-error", tt("err.email_required"));
       ok = false;
     } else if (!EMAIL_RE.test(email)) {
-      showError("provider-email-error", "Inserisci un’email valida.");
+      showError("provider-email-error", tt("err.email_invalid"));
       ok = false;
     }
 
     if (!profession) {
-      showError("provider-profession-error", "Inserisci la tua professione.");
+      showError("provider-profession-error", tt("err.profession_required"));
       ok = false;
     }
 
     if (!city) {
-      showError("provider-city-error", "Inserisci la tua città.");
+      showError("provider-city-error", tt("err.city_required"));
       ok = false;
     }
 
     if (!mode) {
-      showError("provider-mode-error", "Seleziona la modalità di servizio.");
+      showError("provider-mode-error", tt("err.mode_required"));
       ok = false;
     }
 
@@ -205,24 +206,18 @@
         var u = new URL(link);
         if (u.protocol !== "http:" && u.protocol !== "https:") throw new Error("bad");
       } catch (e) {
-        showError(
-          "provider-link-error",
-          "Inserisci un URL valido (es. https://…)."
-        );
+        showError("provider-link-error", tt("err.url_invalid"));
         ok = false;
       }
     }
 
     if (!privacy) {
-      showError("provider-privacy-error", "Devi accettare l’informativa privacy.");
+      showError("provider-privacy-error", tt("err.privacy"));
       ok = false;
     }
 
     if (!form.emailUpdates.checked) {
-      showError(
-        "provider-updates-error",
-        "Spunta la casella per essere avvisato del lancio."
-      );
+      showError("provider-updates-error", tt("err.updates"));
       ok = false;
     }
 
@@ -320,18 +315,14 @@
     var honeypot = form.company && form.company.value;
     if (honeypot) {
       // Silent success for bots
-      setStatus(
-        statusEl,
-        "success",
-        "Grazie! Ti avviseremo appena mOOslim sarà disponibile."
-      );
+      setStatus(statusEl, "success", tt("form.success_user"));
       form.reset();
       return;
     }
 
     var valid = list === "user" ? validateUser(form) : validateProvider(form);
     if (!valid) {
-      setStatus(statusEl, "error", "Controlla i campi evidenziati e riprova.");
+      setStatus(statusEl, "error", tt("err.form_check"));
       var firstInvalid = form.querySelector('[aria-invalid="true"]');
       if (firstInvalid) firstInvalid.focus();
       return;
@@ -340,7 +331,7 @@
     clearStatus(statusEl);
     submitBtn.disabled = true;
     var originalLabel = submitBtn.textContent;
-    submitBtn.textContent = "Invio in corso…";
+    submitBtn.textContent = tt("form.sending");
 
     var payload = buildPayload(list, form);
     var endpoint = getEndpoint(list);
@@ -353,18 +344,10 @@
             setTimeout(r, 600);
           });
           console.info("[mOOslim] Simulazione successo (sviluppo).", payload);
-          setStatus(
-            statusEl,
-            "success",
-            "Grazie! Ti avviseremo appena mOOslim sarà disponibile. (simulazione sviluppo)"
-          );
+          setStatus(statusEl, "success", tt("form.success_user"));
           form.reset();
         } else {
-          setStatus(
-            statusEl,
-            "error",
-            "Il servizio di iscrizione non è ancora configurato. Riprova più tardi o scrivici via email."
-          );
+          setStatus(statusEl, "error", tt("form.error_generic"));
         }
         return;
       }
@@ -395,16 +378,12 @@
       setStatus(
         statusEl,
         "success",
-        "Grazie! Ti avviseremo appena mOOslim sarà disponibile."
+        list === "provider" ? tt("form.success_provider") : tt("form.success_user")
       );
       form.reset();
     } catch (err) {
       console.error("[mOOslim] Errore invio form:", err);
-      setStatus(
-        statusEl,
-        "error",
-        "Qualcosa è andato storto. Controlla la connessione e riprova."
-      );
+      setStatus(statusEl, "error", tt("form.error_generic"));
     } finally {
       submitBtn.disabled = false;
       submitBtn.textContent = originalLabel;
@@ -515,6 +494,102 @@
     });
   }
 
+  /* ---- Reading progress + end-of-page cue ---- */
+  function initReadProgress() {
+    var track = document.getElementById("read-progress");
+    var bar = document.getElementById("read-progress-bar");
+    var cue = document.getElementById("read-cue");
+    if (!track || !bar) return;
+
+    var lastStage = "";
+    var cueHideTimer = 0;
+    var ticking = false;
+
+    function stageFor(p) {
+      if (p >= 0.985) return "end";
+      if (p >= 0.82) return "near";
+      if (p >= 0.12) return "mid";
+      return "start";
+    }
+
+    function updateCue(stage) {
+      if (!cue) return;
+      var key =
+        stage === "end"
+          ? "read.end"
+          : stage === "near"
+            ? "read.near"
+            : stage === "mid"
+              ? "read.mid"
+              : "read.start";
+      cue.hidden = false;
+      cue.textContent = tt(key);
+      cue.classList.toggle("is-end", stage === "end" || stage === "near");
+      cue.classList.add("is-visible");
+
+      window.clearTimeout(cueHideTimer);
+      if (stage === "end") {
+        cueHideTimer = window.setTimeout(function () {
+          cue.classList.remove("is-visible");
+        }, 3200);
+      } else if (stage === "mid") {
+        cueHideTimer = window.setTimeout(function () {
+          cue.classList.remove("is-visible");
+        }, 2200);
+      }
+    }
+
+    function update() {
+      ticking = false;
+      if (!document.body.classList.contains("intro-done")) return;
+
+      var doc = document.documentElement;
+      var scrollable = Math.max(doc.scrollHeight - window.innerHeight, 1);
+      var p = Math.min(Math.max(window.scrollY / scrollable, 0), 1);
+      var pct = Math.round(p * 100);
+
+      bar.style.width = pct + "%";
+      track.setAttribute("aria-valuenow", String(pct));
+      track.classList.toggle("is-near", p >= 0.82 && p < 0.985);
+      track.classList.toggle("is-complete", p >= 0.985);
+
+      var stage = stageFor(p);
+      if (stage !== lastStage) {
+        lastStage = stage;
+        updateCue(stage);
+      }
+    }
+
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(update);
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    document.addEventListener("mooslim:langchange", function () {
+      if (lastStage) updateCue(lastStage);
+    });
+
+    var observer = new MutationObserver(function () {
+      if (document.body.classList.contains("intro-done")) {
+        update();
+        if (!lastStage) {
+          lastStage = "start";
+          updateCue("start");
+        }
+      }
+    });
+    observer.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+
+    if (document.body.classList.contains("intro-done")) {
+      update();
+      lastStage = "start";
+      updateCue("start");
+    }
+  }
+
   /* ---- Mobile nav ---- */
   function initNav() {
     var toggle = document.getElementById("nav-toggle");
@@ -523,7 +598,10 @@
 
     function setOpen(open) {
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
-      toggle.setAttribute("aria-label", open ? "Chiudi il menu" : "Apri il menu");
+      toggle.setAttribute(
+        "aria-label",
+        open ? tt("a11y.menu_close") : tt("a11y.menu_open")
+      );
       nav.classList.toggle("is-open", open);
     }
 
@@ -622,7 +700,7 @@
     var cancelled = false;
     var scrolling = false;
     var offsetY = 0;
-    var speed = 1.4;
+    var speed = 1.05;
     var halfHeight = 0;
     var rafId = 0;
 
@@ -654,8 +732,8 @@
         offsetY -= halfHeight;
       }
       track.style.transform = "translate3d(0, " + -offsetY + "px, 0)";
-      /* Accelerate so it feels endless / overwhelming */
-      speed = Math.min(speed * 1.018, 9.5);
+      /* Accelerate so it feels endless / overwhelming — keep it readable */
+      speed = Math.min(speed * 1.012, 6.5);
       rafId = window.requestAnimationFrame(tick);
     }
 
@@ -703,7 +781,7 @@
       if (cancelled) return;
       stopScroll();
       finishChatIntro(intro);
-    }, 4600);
+    }, 5600);
   }
 
   document.addEventListener("DOMContentLoaded", function () {
@@ -712,6 +790,7 @@
     initReveal();
     enhanceFaq();
     initNav();
+    initReadProgress();
     initChatIntro();
     logDevPayloadSamples();
   });

@@ -9,7 +9,7 @@ window.MOOSLIM_CONFIG = {
   FORM_ENDPOINT_PROVIDER: "",
   /* true = preferisci Netlify Forms quando gli endpoint sono vuoti */
   USE_NETLIFY_FORMS: true,
-  CONTACT_EMAIL: "contatto@mooslim.app",
+  CONTACT_EMAIL: "contact@mooslim.app",
   SITE_URL: "https://mooslim.app",
   INSTAGRAM_URL: "https://www.instagram.com/mooslim.app/",
   DEV_MODE: true, // simulazione solo su localhost / file://
